@@ -1,0 +1,418 @@
+/* Sections 09–12 and footer: a fresh, light research-studio visual language.
+   Layout geometry, section spacing, card sizing, controls and section borders stay intact. */
+#experiment {
+  --end-accent: #3277c8;
+  --end-accent-rgb: 50, 119, 200;
+  --end-ink: #1d3452;
+  --end-muted: #63768e;
+  --end-line: #dce7f3;
+  color: var(--end-ink);
+  background:
+    radial-gradient(ellipse at 92% 3%, rgba(116, 190, 231, .19), transparent 28%),
+    radial-gradient(ellipse at 4% 72%, rgba(122, 161, 225, .1), transparent 34%),
+    linear-gradient(180deg, #f3f8fd 0%, #f8fbff 48%, #f2f7fc 100%);
+}
+#experiment > .section-kicker,
+#lab > .section-kicker,
+#references > .section-kicker { color: var(--end-accent); }
+#experiment > .section-kicker > span,
+#lab > .section-kicker > span,
+#references > .section-kicker > span {
+  border-color: rgba(var(--end-accent-rgb), .26);
+  background: #e7f2fc;
+  color: var(--end-accent);
+  box-shadow: inset 0 0 0 3px rgba(255,255,255,.72);
+}
+#experiment .section-heading h2,
+#lab .section-heading h2,
+#references .section-heading h2 {
+  color: var(--end-ink);
+}
+#experiment .section-heading > div > p,
+#lab .section-heading > div > p,
+#references .section-heading > div > p { color: var(--end-muted); }
+
+/* The method steps read as a compact lab protocol, without changing their grid. */
+#experiment .steps-grid article {
+  position: relative;
+  overflow: hidden;
+  border-color: #dbe7f3;
+  background: linear-gradient(145deg, #fff 4%, #f5faff 100%);
+  box-shadow: 0 8px 22px rgba(46, 83, 126, .065), inset 0 1px 0 #fff;
+  transition: background .25s ease, border-color .25s ease, box-shadow .25s ease, transform .25s ease;
+}
+#experiment .steps-grid article::after {
+  position: absolute;
+  inset: auto 0 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, rgba(var(--end-accent-rgb), .55), transparent);
+  content: "";
+  opacity: .58;
+}
+#experiment .steps-grid article:hover {
+  border-color: rgba(var(--end-accent-rgb), .32);
+  background: linear-gradient(145deg, #fff 4%, #edf6ff 100%);
+  box-shadow: 0 12px 26px rgba(46, 83, 126, .105);
+}
+#experiment .steps-grid article > b {
+  border-color: rgba(var(--end-accent-rgb), .2);
+  background: #e9f3fd;
+  color: var(--end-accent);
+  box-shadow: 0 5px 13px rgba(var(--end-accent-rgb), .1);
+}
+#experiment .steps-grid h3 { color: var(--end-ink); }
+#experiment .steps-grid p { color: var(--end-muted); }
+#experiment .status-pill {
+  border-color: #ead9a9;
+  background: #fff9e9;
+  color: #80621f;
+  box-shadow: 0 5px 14px rgba(112, 88, 31, .06);
+}
+
+/* Measurement becomes a paired instrument panel, while keeping the original columns. */
+#experiment .calculator-card,
+#experiment .chart-card {
+  border-color: #d7e4f1;
+  background: linear-gradient(155deg, #fff 0%, #f5faff 100%);
+  box-shadow: 0 12px 30px rgba(37, 73, 117, .075), inset 0 1px 0 #fff;
+  transition: background .25s ease, border-color .25s ease, box-shadow .25s ease, transform .25s ease;
+}
+#experiment .calculator-card:hover,
+#experiment .chart-card:hover {
+  border-color: rgba(var(--end-accent-rgb), .34);
+  box-shadow: 0 16px 34px rgba(37, 73, 117, .11);
+}
+#experiment .calculator-card h3,
+#experiment .chart-card h3 {
+  color: var(--end-ink);
+  letter-spacing: -.015em;
+}
+#experiment .calculator-card h3::before {
+  border: 1px solid rgba(var(--end-accent-rgb), .13);
+  background: #e8f3fd;
+  color: var(--end-accent);
+  box-shadow: inset 0 0 0 3px rgba(255,255,255,.65);
+}
+#experiment .chart-card h3::before {
+  border: 1px solid rgba(53, 142, 113, .13);
+  background: #eaf6f0;
+  color: #34856e;
+}
+#experiment .calculator-card > p,
+#experiment .chart-card > p { color: var(--end-muted); }
+#experiment .form-row label { color: var(--end-ink); }
+#experiment .form-row input {
+  border-color: #d8e4f0;
+  background: #fbfdff;
+  color: var(--end-ink);
+  box-shadow: inset 0 1px 2px rgba(30, 60, 94, .025);
+}
+#experiment .form-row input::placeholder { color: #8a9bb0; }
+#experiment .form-row input:hover { border-color: #a9c5e1; background: #fff; }
+#experiment .form-row input:focus-visible {
+  border-color: var(--end-accent);
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(var(--end-accent-rgb), .12);
+}
+#experiment .calc-result {
+  border-color: #d9e7f3;
+  border-radius: 14px;
+  background: #f0f7fd;
+  color: var(--end-ink);
+}
+#experiment .calc-result[data-state="success"] {
+  border-color: #cce5d8;
+  background: #eff8f2;
+  color: #276b4f;
+}
+#experiment .calc-result[data-state="warning"] {
+  border-color: #f0dfb8;
+  background: #fff8e9;
+  color: #80621f;
+}
+#experiment .calc-result[data-state="error"] {
+  border-color: #f0cbc8;
+  background: #fff2f1;
+  color: #a13c3d;
+}
+#experiment .formula {
+  border-inline-start: 2px solid rgba(var(--end-accent-rgb), .38);
+  color: var(--end-muted);
+}
+#experiment .empty-chart,
+#experiment .chart-bars {
+  border-color: #dbe6f2;
+  background-color: #f8fbff;
+  background-image: linear-gradient(rgba(67, 117, 170, .045) 1px, transparent 1px), linear-gradient(90deg, rgba(67, 117, 170, .045) 1px, transparent 1px);
+  background-size: 34px 34px;
+}
+#experiment .chart-empty-icon {
+  border: 1px solid #d6e5f3;
+  background: #eaf4fd;
+  color: var(--end-accent);
+}
+#experiment .chart-bars .bar-track { background: #e7eef6; }
+#experiment .table-scroll {
+  border-color: #d7e3ef;
+  background: #fff;
+  box-shadow: 0 10px 24px rgba(37, 73, 117, .055);
+}
+#experiment .table-scroll caption { color: var(--end-muted); }
+#experiment .table-scroll thead { background: #edf5fc; }
+#experiment .table-scroll th {
+  color: var(--end-ink);
+  border-color: #dbe5ef;
+}
+#experiment .table-scroll td {
+  border-color: #e5ecf3;
+  color: var(--end-muted);
+}
+#experiment .notice {
+  border-color: #ebdfbd;
+  border-inline-start-color: #c99b3a;
+  background: #fff9eb;
+  color: #6e5b34;
+}
+
+/* Verification lab: distinct evidence-desk treatment; form layout and data stay unchanged. */
+#lab {
+  --end-accent: #526fb0;
+  --end-accent-rgb: 82, 111, 176;
+  --end-ink: #273753;
+  --end-muted: #697991;
+  background:
+    radial-gradient(ellipse at 10% 12%, rgba(166, 185, 231, .16), transparent 28%),
+    linear-gradient(180deg, #fff 0%, #f5f7fc 52%, #f9fbfe 100%);
+}
+#lab .section-heading h2 em { color: #526fb0; }
+#lab .button-quiet {
+  border-color: #d7dfef;
+  background: #eef2fa;
+  color: #4a639b;
+  box-shadow: 0 6px 16px rgba(59, 78, 123, .06);
+}
+#lab .button-quiet:hover {
+  border-color: #becbe3;
+  background: #e5ebf7;
+  color: #344f88;
+}
+#lab .lab-grid { align-items: stretch; }
+#lab .claim-card {
+  position: relative;
+  overflow: hidden;
+  border-color: #dfe5ef;
+  background: linear-gradient(160deg, #fff 0%, #fafbfe 100%);
+  box-shadow: 0 9px 24px rgba(40, 57, 91, .06), inset 0 1px 0 #fff;
+  transition: background .25s ease, border-color .25s ease, box-shadow .25s ease, transform .25s ease;
+}
+#lab .claim-card::before {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: linear-gradient(90deg, #8ca4d4, #c0cceb 55%, transparent);
+  content: "";
+}
+#lab .claim-card:hover {
+  border-color: #c7d3e7;
+  background: linear-gradient(160deg, #fff 0%, #f6f8fd 100%);
+  box-shadow: 0 14px 30px rgba(40, 57, 91, .095);
+}
+#lab .claim-card.is-complete {
+  border-color: #b7d9c6;
+  background: linear-gradient(160deg, #fff 0%, #f5fbf7 100%);
+}
+#lab .claim-count {
+  border: 1px solid #dce4f1;
+  background: #eff3fa;
+  color: #526b9f;
+  letter-spacing: .035em;
+}
+#lab .claim-card h3 { color: #263650; }
+#lab .claim-source { color: #74839a; }
+#lab .claim-card > a {
+  border-color: #d9e5f1;
+  background: #eef6fc;
+  color: #376d9f;
+}
+#lab .claim-card > a:hover {
+  border-color: #8eb6d9;
+  background: #e3f0fa;
+  color: #285d8e;
+}
+#lab .claim-card label { color: #40526d; }
+#lab .claim-card select,
+#lab .claim-card textarea {
+  border-color: #dbe3ee;
+  background-color: #fbfcfe;
+  color: #273753;
+}
+#lab .claim-card select:hover,
+#lab .claim-card textarea:hover { border-color: #b7c8df; background-color: #fff; }
+#lab .claim-card select:focus-visible,
+#lab .claim-card textarea:focus-visible {
+  border-color: #718dc4;
+  background-color: #fff;
+  box-shadow: 0 0 0 4px rgba(82, 111, 176, .12);
+}
+#lab .claim-card textarea::placeholder { color: #8795a8; }
+#lab .claim-result {
+  border-color: #e1e7ef;
+  background: #f7f9fc;
+  color: #728198;
+}
+#lab .claim-result[data-state="complete"] {
+  border-color: #cce5d8;
+  background: #eff8f2;
+  color: #276b4f;
+}
+#lab .lab-footnote {
+  border-inline-start-color: #718dc4;
+  background: #eff3fa;
+  color: #586b88;
+}
+
+/* A light editorial conclusion with a framed quotation, not a dark banner. */
+#conclusion .conclusion-panel {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-color: #d6e5f2;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(123, 186, 226, .22), transparent 27%),
+    linear-gradient(135deg, #eef7fd 0%, #fff 48%, #f3f7ff 100%);
+  box-shadow: 0 18px 48px rgba(50, 91, 137, .1), inset 0 1px 0 #fff;
+}
+#conclusion .conclusion-panel::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 0 auto;
+  width: 7px;
+  background: linear-gradient(180deg, #68add3, #788bce 52%, #7cb7a3);
+  content: "";
+  opacity: .8;
+}
+#conclusion .conclusion-panel > .section-kicker { color: #397ca9; }
+#conclusion .conclusion-panel > .section-kicker > span {
+  border-color: #c9dfef;
+  background: #e4f1fa;
+  color: #397ca9;
+}
+#conclusion .conclusion-panel h2 { color: #1e3451; }
+#conclusion .conclusion-panel h2 em { color: #377dad; }
+#conclusion .conclusion-panel > p { color: #52677f; }
+#conclusion .conclusion-panel blockquote {
+  border-color: #d9e7f1;
+  border-inline-start-color: #5e9fbd;
+  background: rgba(255,255,255,.78);
+  color: #35516e;
+  box-shadow: 0 7px 19px rgba(42, 79, 117, .045);
+}
+#conclusion .closing-line { color: #52677f; }
+#conclusion .closing-line strong { color: #347da9; }
+
+/* Source cards are treated like citations in a printed research journal. */
+#references {
+  --end-accent: #3578a8;
+  --end-accent-rgb: 53, 120, 168;
+  --end-ink: #203750;
+  --end-muted: #61758b;
+  background:
+    linear-gradient(90deg, rgba(114, 165, 201, .055) 1px, transparent 1px),
+    linear-gradient(180deg, #f4f8fc 0%, #f8fbfd 100%);
+  background-size: 28px 28px, auto;
+}
+#references .reference-list { align-items: stretch; }
+#references .reference-item {
+  position: relative;
+  overflow: hidden;
+  border-color: #d8e4ed;
+  background: linear-gradient(150deg, #fff 0%, #f7fbfe 100%);
+  box-shadow: 0 9px 26px rgba(38, 72, 103, .06), inset 0 1px 0 #fff;
+  transition: background .25s ease, border-color .25s ease, box-shadow .25s ease, transform .25s ease;
+}
+#references .reference-item::after {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, #78aaca, transparent);
+  content: "";
+  opacity: .72;
+}
+#references .reference-item:hover {
+  border-color: #bad1e2;
+  background: linear-gradient(150deg, #fff 0%, #eff7fc 100%);
+  box-shadow: 0 15px 32px rgba(38, 72, 103, .105);
+}
+#references .reference-item > span {
+  border: 1px solid #d2e3ef;
+  background: #eaf4fa;
+  color: #39799f;
+  box-shadow: inset 0 0 0 3px rgba(255,255,255,.75);
+}
+#references .reference-item > div > b { color: #4b83a5; }
+#references .reference-item h3 { color: #203750; }
+#references .reference-item p { color: #64778c; }
+#references .reference-item a {
+  border-color: #d5e5f0;
+  background: #edf6fb;
+  color: #34739a;
+}
+#references .reference-item a:hover {
+  border-color: #8fb8d1;
+  background: #e2f0f8;
+  color: #245e83;
+}
+#references .references-note {
+  border: 1px solid #dfe8ef;
+  border-inline-start: 3px solid #7ba7c0;
+  background: rgba(255,255,255,.76);
+  color: #687b8f;
+}
+
+/* The ending settles into a light blue signature panel; logo and footer layout stay put. */
+.site-footer {
+  border-top-color: #d7e4ef;
+  background:
+    radial-gradient(ellipse at 10% 0%, rgba(125, 179, 213, .13), transparent 32%),
+    linear-gradient(180deg, #edf5fb 0%, #f5f9fc 100%);
+  color: #263c55;
+}
+.site-footer::before {
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #75aeca 22%, #6d8ec5 52%, #79b5a0 78%, transparent);
+  opacity: .8;
+}
+.site-footer .brand-type b { color: #203750; }
+.site-footer .brand-type small { color: #72869a; }
+.site-footer .footer-main > p { color: #657b90; }
+.site-footer .footer-links a { color: #4d657c; }
+.site-footer .footer-links a:hover {
+  border-color: #d3e1ec;
+  background: #e7f1f8;
+  color: #2e7199;
+}
+.site-footer .back-top {
+  border-color: #cbdde9;
+  background: rgba(255,255,255,.78);
+  color: #34769d;
+}
+.site-footer .back-top:hover {
+  border-color: #74a8c6;
+  background: #e4f0f8;
+  color: #265f83;
+}
+.site-footer .footer-bottom { border-top-color: #d8e4ed; color: #75899c; }
+
+/* Keep these sections in their specified light premium palette in either site mode. */
+body[data-mode="dark"] #experiment,
+body[data-mode="dark"] #lab,
+body[data-mode="dark"] #conclusion,
+body[data-mode="dark"] #references,
+body[data-mode="dark"] .site-footer { color-scheme: light; }
+@media (prefers-reduced-motion: reduce) {
+  #experiment .steps-grid article,
+  #experiment .calculator-card,
+  #experiment .chart-card,
+  #lab .claim-card,
+  #references .reference-item { transition: none; }
+}
